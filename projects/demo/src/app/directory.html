@@ -1,0 +1,52 @@
+<header class="top">
+  <div class="intro">
+    <h1>Ekip rehberi</h1>
+    <p>ng-liquid-glass örnek sayfası. Bütün isimler uydurmadır. <a routerLink="/studio">Cam stüdyosu</a></p>
+  </div>
+  <div class="theme" lgGlass>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor" /><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+    <lg-switch [(checked)]="dark" aria-label="Koyu tema" />
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z" fill="currentColor" /></svg>
+  </div>
+</header>
+
+<div class="bar" lgGlass [lgGlassBend]="false" role="search">
+  <div class="bar-main">
+    <lg-search-field class="search" [(value)]="query" placeholder="Kişi, unvan veya bölüm ara" aria-label="Kişi ara" />
+    <lg-button variant="filled" (click)="notify('Davet gönderildi')">Davet et</lg-button>
+    <lg-button icon aria-label="Filtreleri sıfırla" (click)="reset()">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 0 2-4.7" /><path d="M3.5 3.5v3.5H7" /></svg>
+    </lg-button>
+  </div>
+  <div class="bar-filters">
+    <lg-segment class="views" [options]="views" [(value)]="view" aria-label="Durum" />
+    <lg-select label="Bölüm" [options]="departments" [(value)]="department" />
+    <lg-select label="Sıralama" [options]="sorts" [(value)]="sort" />
+  </div>
+</div>
+
+<main class="list">
+  <p class="count" aria-live="polite">{{ people().length }} kişi</p>
+  <ul>
+    @for (person of people(); track person.id) {
+      <li>
+        <button type="button" class="person lg-pane" (click)="notify(person.name + ' seçildi')">
+          <span class="avatar" aria-hidden="true" [style.background]="avatar(person)">{{ initials(person) }}</span>
+          <span class="who">
+            <span class="name">{{ person.name }}</span>
+            <span class="meta">{{ person.title }} · {{ departmentName[person.department] }}</span>
+          </span>
+          <span class="status" [attr.data-status]="person.status">{{ statusName[person.status] }}</span>
+        </button>
+      </li>
+    } @empty {
+      <li class="empty">Aramaya uyan kimse yok.</li>
+    }
+  </ul>
+</main>
+
+<div class="toast-region" aria-live="polite">
+  @if (toast(); as message) {
+    <div class="toast" lgGlass animate.enter="toast-in" animate.leave="toast-out">{{ message }}</div>
+  }
+</div>

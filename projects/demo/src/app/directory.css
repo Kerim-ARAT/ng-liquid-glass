@@ -1,0 +1,306 @@
+:host {
+  --page-width: min(1040px, 100%);
+  display: grid;
+  justify-items: center;
+  padding: 0 16px 96px;
+}
+
+:host > * {
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: var(--page-width);
+  padding: 28px 0 24px;
+  color: #fff;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.intro p {
+  margin: 6px 0 0;
+  color: rgb(255 255 255 / 0.82);
+  font-size: 14px;
+}
+
+.intro a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.theme {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  color: var(--lg-foreground);
+}
+
+.theme svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The only glass that stays over moving content, and the only element that
+   gets its own layer ahead of time. Its backdrop changes every scroll frame,
+   so it keeps frost and rim but skips the bend's displacement filter. */
+.bar {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--page-width);
+  padding: 8px;
+  border-radius: 28px;
+  will-change: transform;
+}
+
+.bar-main,
+.bar-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bar-main {
+  flex: 1;
+}
+
+.search {
+  flex: 1;
+}
+
+.list {
+  width: var(--page-width);
+}
+
+.count {
+  margin: 20px 4px 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 18px;
+  font: inherit;
+  text-align: start;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.who {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.meta {
+  overflow: hidden;
+  color: var(--lg-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--lg-muted);
+  font-size: 13px;
+}
+
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8e8e93;
+}
+
+.status[data-status="online"]::before {
+  background: var(--lg-on);
+}
+
+.status[data-status="away"]::before {
+  background: #ff9f0a;
+}
+
+.empty {
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--lg-pane);
+  color: var(--lg-foreground);
+  text-align: center;
+}
+
+.toast-region {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 20px;
+  border-radius: 22px;
+  color: var(--lg-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.toast-in {
+  animation: toast-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast-out {
+  animation: toast-in 180ms ease-in reverse forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 860px) {
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bar-filters > * {
+    flex: 1 1 auto;
+  }
+
+  .bar-filters > .views {
+    flex-grow: 2;
+  }
+}
+
+@media (max-width: 520px) {
+  :host {
+    padding-inline: 10px;
+  }
+
+  .top {
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+
+  .intro h1 {
+    font-size: 24px;
+  }
+
+  .bar {
+    top: 8px;
+    padding: 6px;
+    gap: 6px;
+    border-radius: 26px;
+  }
+
+  .bar-filters {
+    flex-wrap: wrap;
+  }
+
+  .bar-filters > .views {
+    --lg-option-padding: 8px;
+    flex-basis: 100%;
+  }
+
+  .theme {
+    gap: 6px;
+    height: 40px;
+    padding: 0 10px;
+  }
+
+  .theme svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .person {
+    gap: 10px;
+    padding-inline: 10px 12px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .status {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .intro h1 {
+    font-size: 22px;
+  }
+
+  .intro p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-in,
+  .toast-out {
+    animation: none;
+  }
+}
