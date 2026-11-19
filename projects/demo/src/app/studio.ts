@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, OnDestroy, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LgButton, LgGlass, LgPress, LgSearchField, LgSegment, LgSelect, LgSwitch, type LgOption } from 'ng-liquid-glass';
+import { LgButton, LgGlass, LgPress, LgSearchField, LgSegment, LgSelect, LgSlider, LgSwitch, type LgOption } from 'ng-liquid-glass';
 import { Theme } from './theme';
 
 const ROOT_VARS = ['--studio-blur', '--lg-blur', '--lg-glass', '--lg-menu-glass', '--lg-pane'] as const;
@@ -12,7 +12,7 @@ const ROOT_VARS = ['--studio-blur', '--lg-blur', '--lg-glass', '--lg-menu-glass'
  */
 @Component({
   selector: 'app-studio',
-  imports: [RouterLink, LgGlass, LgPress, LgButton, LgSwitch, LgSearchField, LgSegment, LgSelect],
+  imports: [RouterLink, LgGlass, LgPress, LgButton, LgSwitch, LgSearchField, LgSegment, LgSelect, LgSlider],
   templateUrl: './studio.html',
   styleUrl: './studio.css',
 })
@@ -71,14 +71,6 @@ export class Studio implements OnDestroy {
     const root = document.documentElement;
     delete root.dataset['studio'];
     for (const name of ROOT_VARS) root.style.removeProperty(name);
-  }
-
-  protected onOpacity(event: Event): void {
-    this.opacity.set(Number((event.target as HTMLInputElement).value));
-  }
-
-  protected onBlur(event: Event): void {
-    this.blur.set(Number((event.target as HTMLInputElement).value));
   }
 
   protected reset(): void {

@@ -53,6 +53,7 @@ Import from `ng-liquid-glass`.
 | `LgPress` | `[lgPress]` | `lgPressFeel: PressFeels` (default `SOFT_PRESS`) |
 | `LgButton` | `lg-button` | `variant: 'glass' \| 'filled'`, `tint`, `icon`, `destructive`, `disabled`, `type`, `pressed`, `aria-label` (required with `icon`) |
 | `LgSwitch` | `lg-switch` | `[(checked)]`, `disabled`, `aria-label`, `aria-labelledby` |
+| `LgSlider` | `lg-slider` | `[(value)]`, `min`, `max`, `step`, `disabled`, `aria-label`, `aria-labelledby`, `valueText` |
 | `LgSearchField` | `lg-search-field` | `[(value)]`, `placeholder`, `disabled`, `name`, `aria-label`, `clearLabel`; `focus()` |
 | `LgSegment<T>` | `lg-segment` | `options: LgOption<T>[]`, `[(value)]`, `disabled`, `aria-label`, `aria-labelledby` |
 | `LgSelect<T>` | `lg-select` | `options: LgOption<T>[]`, `[(value)]`, `label` (required), `placeholder`, `disabled`; `open` signal |

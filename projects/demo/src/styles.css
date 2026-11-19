@@ -33,6 +33,14 @@ html[data-studio] .lg-menu {
   --lg-blur: var(--studio-blur);
 }
 
+html[data-studio] body {
+  background: #fff;
+}
+
+html[data-studio][data-theme="dark"] body {
+  background: #000;
+}
+
 body {
   min-height: 100vh;
   color: var(--page-ink);

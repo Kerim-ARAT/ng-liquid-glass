@@ -102,6 +102,19 @@ with `icon`).
 Tap it or drag the thumb. Inputs: `checked` (two-way), `disabled`,
 `aria-label` or `aria-labelledby`.
 
+### `lg-slider`
+
+Drag the bead, or use the arrow keys, Home and End. While held, the bead
+lifts into a lens over the track. The progress colour is `--lg-slider`
+(the text colour by default), so the bead never turns blue.
+
+```html
+<lg-slider [(value)]="volume" [min]="0" [max]="100" [step]="1" aria-label="Volume" />
+```
+
+Inputs: `value` (two-way), `min`, `max`, `step`, `disabled`, `aria-label` or
+`aria-labelledby`, `valueText` (spoken instead of the number).
+
 ### `lg-search-field`
 
 ```html
@@ -171,6 +184,7 @@ Set them on `:root`, a `[data-theme]` element or any single component.
 | `--lg-hover` | Button hover tint |
 | `--lg-fill` | Filled button colour |
 | `--lg-on` | Switch "on" colour |
+| `--lg-slider` | Slider progress. Defaults to the text colour |
 | `--lg-destructive` | Destructive button colour |
 | `--lg-ring` | Focus ring |
 | `--lg-pill`, `--lg-pill-shadow` | Segment pill |
