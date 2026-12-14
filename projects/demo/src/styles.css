@@ -1,5 +1,4 @@
 :root {
-  --demo-accent: #0066cc;
   --demo-purple: #8a2be2;
   --demo-red: #d70015;
   --demo-selected: rgb(0 0 0 / 0.07);
@@ -9,7 +8,6 @@
 }
 
 [data-theme="dark"] {
-  --demo-accent: #5eb0ff;
   --demo-purple: #d49bff;
   --demo-red: #ff6961;
   --demo-selected: rgb(255 255 255 / 0.14);
@@ -44,11 +42,16 @@ body {
 }
 
 /* Library elements the studio stretches to fill their column. */
-app-studio lg-segment,
-app-studio lg-select,
-app-studio .lg-select {
+app-studio .field lg-segment,
+app-studio .field lg-select,
+app-studio .field .lg-select {
   display: flex;
   width: 100%;
+}
+
+/* A favorite that is on turns red. */
+app-studio .favorite .lg-button[aria-pressed="true"] {
+  color: var(--demo-red);
 }
 
 /* The open menu lives in the CDK overlay, outside the page, so its blur

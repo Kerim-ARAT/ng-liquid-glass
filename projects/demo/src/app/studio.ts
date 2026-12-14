@@ -3,6 +3,7 @@ import { Component, ElementRef, OnDestroy, PLATFORM_ID, computed, effect, inject
 import {
   GLISSE_PRESS,
   LgButton,
+  LgButtonGroup,
   LgGlass,
   LgPress,
   LgSearchField,
@@ -10,6 +11,10 @@ import {
   LgSelect,
   LgSlider,
   LgSwitch,
+  LgTabBar,
+  LgThemeToggle,
+  LgToast,
+  LgToaster,
   SOFT_PRESS,
   type LgOption,
 } from 'ng-liquid-glass';
@@ -55,13 +60,27 @@ interface Setting {
  */
 @Component({
   selector: 'app-studio',
-  imports: [LgGlass, LgPress, LgButton, LgSwitch, LgSearchField, LgSegment, LgSelect, LgSlider],
+  imports: [
+    LgGlass,
+    LgPress,
+    LgButton,
+    LgButtonGroup,
+    LgSwitch,
+    LgSearchField,
+    LgSegment,
+    LgSelect,
+    LgSlider,
+    LgTabBar,
+    LgThemeToggle,
+    LgToast,
+  ],
   templateUrl: './studio.html',
   styleUrl: './studio.css',
 })
 export class Studio implements OnDestroy {
   private readonly theme = inject(Theme);
   private readonly language = inject(Language);
+  private readonly toaster = inject(LgToaster);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   protected readonly dark = this.theme.dark;
   protected readonly lang = this.language.lang;
@@ -74,13 +93,12 @@ export class Studio implements OnDestroy {
   protected readonly volume = signal(60);
   protected readonly refraction = signal(true);
   protected readonly liked = signal(false);
-  protected readonly tab = signal('explore');
+  protected readonly tab = signal<string | undefined>('explore');
   protected readonly orb = signal<Spot>({ x: 0.78, y: 0.24 });
   protected readonly sky = signal<Sky | undefined>(undefined);
   protected readonly accent = signal<string | undefined>('blue');
   protected readonly feel = signal<string | undefined>('soft');
   protected readonly dragging = signal(false);
-  protected readonly toast = signal<string | null>(null);
 
   protected readonly pressFeel = computed(() => (this.feel() === 'quick' ? GLISSE_PRESS : SOFT_PRESS));
   /** How low the sun is, 0 high to 1 on the horizon; it warms the sky. */
@@ -90,10 +108,11 @@ export class Studio implements OnDestroy {
     { value: 'en', label: 'EN' },
     { value: 'tr', label: 'TR' },
   ];
-  protected readonly tabs = computed(() => [
-    { id: 'explore', label: this.t().explore, icon: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z', 'm15.5 8.5-2 5-5 2 2-5Z'] },
-    { id: 'map', label: this.t().map, icon: ['M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z', 'M9 4v14M15 6v14'] },
-    { id: 'saved', label: this.t().saved, icon: ['M6 4h12v17l-6-4-6 4Z'] },
+  /** A tab bar: lg-segment with icons. Press and drag the bubble across it. */
+  protected readonly tabs = computed<LgOption[]>(() => [
+    { value: 'explore', label: this.t().explore, icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M15.5 8.5l-2 5-5 2 2-5Z' },
+    { value: 'map', label: this.t().map, icon: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z M9 4v14M15 6v14' },
+    { value: 'saved', label: this.t().saved, icon: 'M6 4h12v17l-6-4-6 4Z' },
   ]);
   protected readonly skies = computed<LgOption<Sky>[]>(() => [
     { value: 'rising', label: this.t().rising },
@@ -138,7 +157,6 @@ export class Studio implements OnDestroy {
   private readonly search = viewChild.required(LgSearchField);
   private readonly settingsCard = viewChild.required<ElementRef<HTMLElement>>('settingsCard');
   private grab?: { id: number; dx: number; dy: number };
-  private toastTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
     if (this.browser) {
@@ -160,7 +178,6 @@ export class Studio implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    clearTimeout(this.toastTimer);
     if (!this.browser) return;
     for (const name of ROOT_VARS) document.documentElement.style.removeProperty(name);
   }
@@ -274,9 +291,7 @@ export class Studio implements OnDestroy {
   }
 
   protected notify(message: string): void {
-    clearTimeout(this.toastTimer);
-    this.toast.set(message);
-    this.toastTimer = setTimeout(() => this.toast.set(null), 2800);
+    this.toaster.show(message);
   }
 
   private fill(channels: string): string {

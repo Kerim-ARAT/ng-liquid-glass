@@ -31,7 +31,7 @@
 }
 
 .intro .eyebrow {
-  color: var(--demo-accent);
+  color: var(--lg-accent);
 }
 
 .intro h1 {
@@ -61,20 +61,6 @@
   --lg-option-padding: 10px;
 }
 
-.theme {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 14px;
-  border-radius: 22px;
-}
-
-.theme svg {
-  width: 18px;
-  height: 18px;
-}
-
 /* Round glass buttons made with the directives alone. */
 .round {
   display: grid;
@@ -95,8 +81,6 @@
 }
 
 .round:focus-visible,
-.group button:focus-visible,
-.tab:focus-visible,
 .dial-reset:focus-visible,
 .orb:focus-visible,
 button.tile:focus-visible {
@@ -289,57 +273,6 @@ button.tile:focus-visible {
   pointer-events: auto;
 }
 
-.hero .round {
-  width: 48px;
-  height: 48px;
-}
-
-.group {
-  display: flex;
-  height: 48px;
-  padding: 0 4px;
-  border-radius: 24px;
-}
-
-.group button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  border: 0;
-  border-radius: 20px;
-  background: none;
-  color: var(--lg-foreground);
-  cursor: pointer;
-}
-
-/* Hover tint pre-drawn and faded, like the library's buttons. */
-.group button::before {
-  content: "";
-  position: absolute;
-  inset: 4px 0;
-  border-radius: inherit;
-  background: var(--lg-hover);
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .group button:hover::before {
-    opacity: 1;
-  }
-}
-
-.group svg {
-  position: relative;
-  width: 22px;
-  height: 22px;
-}
-
-.group button[aria-pressed="true"] {
-  color: var(--demo-red);
-}
-
 .hero-copy {
   grid-row: 3;
   max-width: 48ch;
@@ -372,46 +305,6 @@ button.tile:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 12px;
-}
-
-.tabbar {
-  display: flex;
-  gap: 2px;
-  height: 64px;
-  padding: 4px;
-  border-radius: 32px;
-}
-
-.tab {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 2px;
-  min-width: 88px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 28px;
-  background: none;
-  color: var(--lg-foreground);
-  font: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.tab svg {
-  width: 24px;
-  height: 24px;
-}
-
-.tab[aria-current] {
-  background: var(--demo-selected);
-  color: var(--demo-accent);
-}
-
-.hero .search {
-  width: 64px;
-  height: 64px;
 }
 
 /* Sections */
@@ -607,42 +500,6 @@ button.tile {
   text-align: center;
 }
 
-/* Toast */
-
-.toast-region {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  z-index: 20;
-  width: max-content;
-  max-width: calc(100% - 32px);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.toast {
-  padding: 12px 20px;
-  border-radius: 22px;
-  font-size: 14px;
-  font-weight: 500;
-  text-align: center;
-}
-
-.toast-in {
-  animation: toast-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.toast-out {
-  animation: toast-in 180ms ease-in reverse forwards;
-}
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
 @media (max-width: 720px) {
   .tiles,
   .panes,
@@ -680,20 +537,10 @@ button.tile {
     min-height: 520px;
   }
 
-  .tab {
-    min-width: 0;
-    padding: 0 10px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orb,
-  .group button::before {
+  .orb {
     transition: none;
-  }
-
-  .toast-in,
-  .toast-out {
-    animation: none;
   }
 }

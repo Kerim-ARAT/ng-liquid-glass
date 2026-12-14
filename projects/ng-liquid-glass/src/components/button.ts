@@ -28,6 +28,8 @@ import { LgPress } from '../directives/press';
       lgGlass
       lgPress
       class="lg-button"
+      [lgGlassBend]="bend()"
+      [attr.data-size]="size() === 'regular' ? null : size()"
       [attr.type]="type()"
       [disabled]="disabled()"
       [attr.aria-label]="ariaLabel() || null"
@@ -56,6 +58,10 @@ export class LgButton implements OnInit {
   readonly destructive = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly type = input<'button' | 'submit' | 'reset'>('button');
+  /** `small` is 32px tall, `regular` 40px and `large` 48px, the size of iOS toolbar buttons. */
+  readonly size = input<'small' | 'regular' | 'large'>('regular');
+  /** Whether the edge bends the backdrop; see `lgGlassBend`. */
+  readonly bend = input(true, { transform: booleanAttribute });
   /** Sets `aria-pressed`, for toggle buttons. */
   readonly pressed = input<boolean>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });

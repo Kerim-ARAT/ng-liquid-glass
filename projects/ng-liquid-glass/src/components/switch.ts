@@ -15,6 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { createLens, type LensOptions } from '../core/lens';
+import { HELD_FACE, createLift } from '../core/lift';
 import { createSpring, type Spring } from '../core/spring';
 
 const TRAVEL = 21.7125;
@@ -121,11 +122,11 @@ export class LgSwitch implements AfterViewInit, OnDestroy {
     const color = createSpring(initial, 1e3, 80, (value) => {
       for (const fill of fills) fill.style.opacity = String(unit(value));
     });
-    const lift = createSpring(0, 2e3, 80, (value) => {
-      scale = 0.65 + 0.25 * value;
-      face.style.opacity = String(1 - 0.85 * unit(value));
+    // The raw lift overshoots, so the thumb swells and settles like a drop.
+    const lift = createLift(lens, (value) => {
+      scale = 0.65 + 0.32 * value;
+      face.style.opacity = String(1 - (1 - HELD_FACE) * unit(value));
       el.style.setProperty('--lg-lift', String(unit(value)));
-      lens.setActive(value > 0.01);
       paint();
     });
     this.springs = { position, color };
@@ -151,7 +152,7 @@ export class LgSwitch implements AfterViewInit, OnDestroy {
     const settle = (next?: boolean) => {
       const old = gesture;
       gesture = null;
-      lift.set(0);
+      lift.raise(false);
       if (old && el.hasPointerCapture(old.id)) el.releasePointerCapture(old.id);
       if (next === undefined || next === isOn()) return sync();
       setOn(next);
@@ -171,7 +172,7 @@ export class LgSwitch implements AfterViewInit, OnDestroy {
         box: el.getBoundingClientRect(),
       };
       el.setPointerCapture(event.pointerId);
-      lift.set(1);
+      lift.raise(true);
     };
     const move = (event: PointerEvent) => {
       if (event.pointerId !== gesture?.id) return;

@@ -27,6 +27,8 @@
   --lg-rail: rgb(0 0 0 / 0.1);
   --lg-on: #34c759;
   --lg-fill: #0071e3;
+  --lg-accent: #0066cc;
+  --lg-tab-pill: rgb(0 0 0 / 0.07);
   --lg-ring: rgb(0 0 0 / 0.55);
   --lg-pill: #fff;
   --lg-pill-shadow: rgb(0 0 0 / 0.14);
@@ -63,6 +65,8 @@
   --lg-rail: rgb(255 255 255 / 0.1);
   --lg-on: #30d158;
   --lg-fill: #0a6cdc;
+  --lg-accent: #5eb0ff;
+  --lg-tab-pill: rgb(255 255 255 / 0.14);
   --lg-ring: rgb(255 255 255 / 0.7);
   --lg-pill: #636366;
   --lg-pill-shadow: rgb(0 0 0 / 0.3);
@@ -99,6 +103,8 @@
     --lg-rail: rgb(255 255 255 / 0.1);
     --lg-on: #30d158;
     --lg-fill: #0a6cdc;
+    --lg-accent: #5eb0ff;
+    --lg-tab-pill: rgb(255 255 255 / 0.14);
     --lg-ring: rgb(255 255 255 / 0.7);
     --lg-pill: #636366;
     --lg-pill-shadow: rgb(0 0 0 / 0.3);
@@ -287,6 +293,33 @@
   flex: none;
   width: 20px;
   height: 20px;
+}
+
+.lg-button[data-size="small"] {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  font-size: 13px;
+}
+
+.lg-button[data-size="large"] {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 24px;
+  font-size: 15px;
+}
+
+.lg-button[data-icon="only"][data-size="small"] {
+  width: 32px;
+}
+
+.lg-button[data-icon="only"][data-size="large"] {
+  width: 48px;
+}
+
+.lg-button[data-size="large"] > svg {
+  width: 22px;
+  height: 22px;
 }
 
 .lg-button:disabled {
@@ -513,7 +546,7 @@
   cursor: default;
 }
 
-/* Slider. The thumb is the switch's bead. Its lens bends a plain copy of the
+/* Slider. The thumb is the switch's capsule. Its lens bends a plain copy of the
    track, never the progress colour, so holding it does not turn blue. */
 
 .lg-slider-host {
@@ -522,7 +555,9 @@
 }
 
 .lg-slider {
-  --lg-thumb: 28px;
+  /* The switch's thumb at rest: a 38 by 24 capsule. */
+  --lg-thumb: 38px;
+  --lg-thumb-height: 24px;
   position: relative;
   height: 44px;
   touch-action: none;
@@ -583,15 +618,16 @@
   opacity: 0.38;
 }
 
-/* Hidden until the thumb is held. Taller than the real track, so the lens
-   has the track to bend, the way the switch magnifies its own. */
+/* Hidden until the thumb is held. A little thicker than the real track, so
+   the clear lens magnifies the line it sits on and nothing more. */
 .lg-slider-inset {
   visibility: hidden;
 }
 
 .lg-slider-inset .lg-slider-track {
-  height: calc(22px * (0.75 + 0.4 * var(--lg-lift, 0)));
+  height: calc(6px * (1 + 0.6 * var(--lg-lift, 0)));
   background: var(--lg-track);
+  box-shadow: none;
 }
 
 .lg-slider-thumb {
@@ -599,24 +635,23 @@
   top: 50%;
   left: calc(var(--lg-pos, 0) * (100% - var(--lg-thumb)));
   width: var(--lg-thumb);
-  height: var(--lg-thumb);
-  border-radius: 50%;
+  height: var(--lg-thumb-height);
+  border-radius: 999px;
   pointer-events: none;
   transform: translateY(-50%) scale(var(--lg-scale, 1));
   box-shadow:
-    0 4px 14px rgb(0 0 0 / 0.18),
-    inset 0 0 0 1px rgb(255 255 255 / 0.65),
-    inset 0 1px 1px rgb(255 255 255 / 0.75),
-    inset 1px 4px 8px rgb(0 0 0 / 0.08),
-    inset -1px -3px 8px rgb(255 255 255 / 0.2);
+    0 4px 14px rgb(0 0 0 / 0.2),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    inset 0 1px 1px rgb(255 255 255 / 0.45),
+    inset 1px 4px 10px rgb(0 0 0 / 0.09),
+    inset -1px -4px 10px rgb(255 255 255 / 0.16);
 }
 
 .lg-slider-face {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background:
-    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.72) 42%, rgb(236 236 240 / 0.9));
+  background: #fff;
 }
 
 /* Segment */
@@ -625,48 +660,95 @@
   display: inline-flex;
 }
 
-/* Every option is as wide as the widest, so the pill moves in equal steps. */
+/* Every option is as wide as the widest, so the pill moves in equal steps.
+   --lg-segment-height and --lg-segment-padding size it; the corners follow,
+   so the pill stays concentric with the track. */
 .lg-segment {
+  --lg-segment-inner: calc(var(--lg-segment-height, 40px) / 2 - var(--lg-segment-padding, 3px));
   box-sizing: border-box;
   display: grid;
   flex: 1;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  height: 40px;
-  padding: 3px;
-  border-radius: 20px;
+  height: var(--lg-segment-height, 40px);
+  padding: var(--lg-segment-padding, 3px);
+  border-radius: calc(var(--lg-segment-height, 40px) / 2);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* The pill's fill and its glass rim are two layers, so lifting it fades
+   opacity only. Its scale springs past its size, like a drop of water. */
 .lg-segment-pill {
   position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px) / var(--lg-count, 1));
-  border-radius: 17px;
+  top: var(--lg-segment-padding, 3px);
+  bottom: var(--lg-segment-padding, 3px);
+  left: var(--lg-segment-padding, 3px);
+  width: calc((100% - 2 * var(--lg-segment-padding, 3px)) / var(--lg-count, 1));
+  border-radius: var(--lg-segment-inner);
+  pointer-events: none;
+  transform: translateX(calc(var(--lg-pos, 0) * 100%));
+  transition:
+    transform 520ms cubic-bezier(0.3, 1.25, 0.5, 1),
+    scale 460ms cubic-bezier(0.34, 1.9, 0.5, 1);
+}
+
+.lg-segment-pill::before,
+.lg-segment-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity 200ms ease;
+}
+
+.lg-segment-pill::before {
   background: var(--lg-pill);
   box-shadow:
     0 2px 6px var(--lg-pill-shadow),
     0 0 0 0.5px var(--lg-edge);
-  pointer-events: none;
-  transform: translateX(calc(var(--lg-pos, 0) * 100%));
-  transition: transform 860ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.lg-segment-pill::after {
+  box-shadow:
+    0 6px 20px rgb(0 0 0 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.55),
+    inset 0 1.5px 1px rgb(255 255 255 / 0.5),
+    inset 1px 5px 14px rgb(0 0 0 / 0.08),
+    inset -1px -5px 14px rgb(255 255 255 / 0.18);
+  opacity: 0;
+}
+
+/* Held: the pill swells into a half-clear lens. */
+.lg-segment[data-held] .lg-segment-pill {
+  scale: 1.14 1.24;
+}
+
+.lg-segment[data-held] .lg-segment-pill::before {
+  opacity: 0.5;
+}
+
+.lg-segment[data-held] .lg-segment-pill::after {
+  opacity: 1;
+}
+
+/* Dragged: it follows the pointer exactly, but keeps its bounce. */
 .lg-segment[data-dragging] .lg-segment-pill {
-  transition: none;
+  transition: scale 460ms cubic-bezier(0.34, 1.9, 0.5, 1);
 }
 
 .lg-segment-option {
   position: relative;
   isolation: isolate;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
   padding: 0 var(--lg-option-padding, 14px);
   border: 0;
-  border-radius: 17px;
+  border-radius: var(--lg-segment-inner);
   background: transparent;
   color: var(--lg-foreground);
   font: inherit;
@@ -675,6 +757,21 @@
   white-space: nowrap;
   cursor: pointer;
   touch-action: pan-y;
+}
+
+.lg-segment-option[data-current] {
+  color: var(--lg-segment-selected, var(--lg-foreground));
+}
+
+/* With icons it is a tab bar: icon above a small label. */
+.lg-segment-option:has(> .lg-segment-icon) {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lg-segment-icon {
+  width: 24px;
+  height: 24px;
 }
 
 .lg-segment-option::before {
@@ -689,7 +786,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lg-segment:not([data-dragging]) .lg-segment-option:hover:not(:disabled, [aria-checked="true"])::before {
+  .lg-segment:not([data-held]) .lg-segment-option:hover:not(:disabled, [aria-checked="true"])::before {
     opacity: 1;
   }
 }
@@ -817,6 +914,107 @@
   outline-offset: -2px;
 }
 
+/* Button group: buttons that share one glass capsule. */
+
+.lg-button-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+}
+
+/* The group's glass is theirs: no fill, edge or shadow of their own. */
+.lg-button-group .lg-glass.lg-button {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Tab bar: a tall segment with icons, plus an optional round accessory. */
+
+.lg-tab-bar-host {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lg-tab-bar {
+  --lg-segment-height: 64px;
+  --lg-segment-padding: 4px;
+  --lg-option-padding: 18px;
+  --lg-segment-selected: var(--lg-accent);
+  --lg-pill: var(--lg-tab-pill);
+  --lg-pill-shadow: transparent;
+}
+
+.lg-tab-bar-host > lg-button .lg-button[data-icon="only"] {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+}
+
+.lg-tab-bar-host > lg-button .lg-button > svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Theme toggle */
+
+.lg-theme-toggle-host {
+  display: inline-flex;
+}
+
+.lg-theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  color: var(--lg-foreground);
+}
+
+.lg-theme-toggle > svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Toast */
+
+.lg-toast-region {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 1000;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.lg-toast {
+  padding: 12px 20px;
+  border-radius: 22px;
+  color: var(--lg-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.lg-toast-in {
+  animation: lg-toast-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-toast-out {
+  animation: lg-toast-in 180ms ease-in reverse forwards;
+}
+
+@keyframes lg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 .lg-visually-hidden {
   position: absolute;
   width: 1px;
@@ -830,13 +1028,17 @@
   .lg-glass::after,
   .lg-button::before,
   .lg-segment-pill,
+  .lg-segment-pill::before,
+  .lg-segment-pill::after,
   .lg-segment-option::before,
   :is(a, button).lg-pane,
   .lg-pane::after {
     transition: none;
   }
 
-  .lg-menu {
+  .lg-menu,
+  .lg-toast-in,
+  .lg-toast-out {
     animation: none;
   }
 }

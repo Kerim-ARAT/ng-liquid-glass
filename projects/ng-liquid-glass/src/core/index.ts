@@ -1,4 +1,5 @@
 export { createSpring, prefersReducedMotion, type Spring } from './spring';
+export { createLift, HELD_FACE, type Lift } from './lift';
 export { attachPress, GLISSE_PRESS, type PressFeel, type PressFeels } from './press';
 export {
   createLens,

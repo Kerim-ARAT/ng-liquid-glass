@@ -70,7 +70,7 @@ const EN = {
   noMatch: 'No settings match your search.',
 
   choices: 'Choices',
-  choicesLead: 'lg-segment and lg-select. Drag the pill or use the arrow keys; the menu opens in an overlay.',
+  choicesLead: 'lg-segment and lg-select. Tap a choice and the pill hops there as a glass bubble; hold it to drag. The menu opens in an overlay.',
   sky: 'Sun and moon',
   rising: 'Rising',
   overhead: 'Overhead',
@@ -172,7 +172,7 @@ const TR: Text = {
   noMatch: 'Aramanızla eşleşen ayar yok.',
 
   choices: 'Seçimler',
-  choicesLead: 'lg-segment ve lg-select. Hapı sürükleyin ya da ok tuşlarını kullanın; menü ayrı bir katmanda açılır.',
+  choicesLead: 'lg-segment ve lg-select. Bir seçeneğe dokunun, seçim cam bir baloncuk olarak oraya sıçrasın; basılı tutup sürükleyebilirsiniz. Menü ayrı bir katmanda açılır.',
   sky: 'Güneş ve ay',
   rising: 'Doğuyor',
   overhead: 'Tepede',

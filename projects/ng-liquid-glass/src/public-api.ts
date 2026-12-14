@@ -12,3 +12,7 @@ export * from './components/search-field';
 export * from './components/option';
 export * from './components/segment';
 export * from './components/select';
+export * from './components/tab-bar';
+export * from './components/button-group';
+export * from './components/theme-toggle';
+export * from './components/toast';

@@ -18,9 +18,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { createLens, type LensOptions } from '../core/lens';
+import { createLift } from '../core/lift';
 import { createSpring, type Spring } from '../core/spring';
 
 const unit = (value: number) => Math.min(1, Math.max(0, value));
+
+/** How much of the white face is left while the thumb is held: clear glass. */
+const HELD_FACE = 0.12;
 
 /** The switch's lens, so a held thumb magnifies the track instead of filling blue. */
 const LENS: LensOptions = {
@@ -33,8 +37,9 @@ const LENS: LensOptions = {
 
 /**
  * A horizontal slider. Drag the thumb or use the arrow keys, Home and End.
- * At rest the thumb is a white bead; while held it lifts into a lens over the
- * track. The track's progress colour is `--lg-slider`.
+ * At rest the thumb is a white capsule, like the switch's; while held it
+ * swells like a drop of water into a half-clear lens over the track. The
+ * track's progress colour is `--lg-slider`.
  *
  * ```html
  * <lg-slider [(value)]="volume" [max]="100" aria-label="Volume" />
@@ -142,12 +147,12 @@ export class LgSlider implements OnInit, AfterViewInit, OnDestroy {
       pos = value;
       paint();
     });
-    const lift = createSpring(0, 2e3, 80, (value) => {
+    // The raw lift overshoots, so the thumb swells and settles like a drop.
+    const lift = createLift(lens, (value) => {
       const raised = unit(value);
-      scale = 1 + 0.18 * raised;
-      face.style.opacity = String(1 - 0.85 * raised);
+      scale = 1 + 0.3 * value;
+      face.style.opacity = String(1 - (1 - HELD_FACE) * raised);
       el.style.setProperty('--lg-lift', String(raised));
-      lens.setActive(value > 0.01);
       paint();
     });
     this.position = position;
@@ -169,7 +174,7 @@ export class LgSlider implements OnInit, AfterViewInit, OnDestroy {
       el.setAttribute('data-dragging', '');
       if (event.isTrusted) el.setPointerCapture(event.pointerId);
       this.value.set(fromX(event.clientX));
-      lift.set(1);
+      lift.raise(true);
     };
     const move = (event: PointerEvent) => {
       if (event.pointerId !== pointer || this.disabled()) return;
@@ -180,7 +185,7 @@ export class LgSlider implements OnInit, AfterViewInit, OnDestroy {
       pointer = null;
       this.dragging = false;
       el.removeAttribute('data-dragging');
-      lift.set(0);
+      lift.raise(false);
       if (el.hasPointerCapture(event.pointerId)) el.releasePointerCapture(event.pointerId);
     };
     const key = (event: KeyboardEvent) => {
