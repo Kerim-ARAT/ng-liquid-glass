@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Directive, ElementRef, OnDestroy, PLATFORM_ID, inject, input } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, OnDestroy, PLATFORM_ID, effect, inject, input } from '@angular/core';
 import { attachPress, type PressFeels } from '../core/press';
 
 /**
@@ -20,19 +20,38 @@ export const SOFT_PRESS: PressFeels = {
   selector: '[lgPress]',
 })
 export class LgPress implements AfterViewInit, OnDestroy {
-  /** Overrides the springs; `GLISSE_PRESS` is glisse's original, quicker feel. */
+  /**
+   * Overrides the springs; `GLISSE_PRESS` is glisse's original, quicker feel.
+   * It can change at any time.
+   */
   readonly lgPressFeel = input<PressFeels>(SOFT_PRESS);
 
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private detach?: () => void;
+  private ready = false;
+
+  constructor() {
+    effect(() => {
+      const feel = this.lgPressFeel();
+      if (this.ready) this.attach(feel);
+    });
+  }
 
   ngAfterViewInit(): void {
-    if (this.browser) this.detach = attachPress(this.element, this.lgPressFeel());
+    if (!this.browser) return;
+    this.ready = true;
+    this.attach(this.lgPressFeel());
   }
 
   ngOnDestroy(): void {
+    this.ready = false;
     this.detach?.();
     this.detach = undefined;
+  }
+
+  private attach(feel: PressFeels): void {
+    this.detach?.();
+    this.detach = attachPress(this.element, feel);
   }
 }

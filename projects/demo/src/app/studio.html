@@ -1,112 +1,239 @@
-<div class="orbs" aria-hidden="true">
-  <span></span><span></span><span></span><span></span>
-  <span></span><span></span><span></span><span></span>
-</div>
+@let text = t();
 
 <header class="top">
   <div class="intro">
-    <h1>Cam stüdyosu</h1>
-    <p>Bütün camların opaklığı ve camsılığı. <a routerLink="/">Ekip rehberi</a></p>
+    <p class="eyebrow">ng-liquid-glass</p>
+    <h1>{{ text.heading }}</h1>
+    <p>{{ text.intro }}</p>
   </div>
-  <div class="theme" lgGlass>
-    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2" fill="currentColor" /><path d="M10 2.4v1.7M10 15.9v1.7M2.4 10h1.7M15.9 10h1.7M4.6 4.6l1.2 1.2M14.2 14.2l1.2 1.2M4.6 15.4l1.2-1.2M14.2 5.8l1.2-1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
-    <lg-switch [(checked)]="dark" aria-label="Koyu tema" />
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z" fill="currentColor" /></svg>
+  <div class="top-actions">
+    <lg-segment class="langs" [options]="langs" [value]="lang()" (valueChange)="$event && lang.set($event)" [aria-label]="text.language" />
+    <a class="round" lgGlass lgPress [lgPressFeel]="pressFeel()" href="https://github.com/Kerim-ARAT/ng-liquid-glass" target="_blank" rel="noopener" [attr.aria-label]="text.source">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" /></svg>
+    </a>
+    <div class="theme" lgGlass>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2" fill="currentColor" /><path d="M10 2.4v1.7M10 15.9v1.7M2.4 10h1.7M15.9 10h1.7M4.6 4.6l1.2 1.2M14.2 14.2l1.2 1.2M4.6 15.4l1.2-1.2M14.2 5.8l1.2-1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      <lg-switch [(checked)]="dark" [aria-label]="text.darkTheme" />
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z" fill="currentColor" /></svg>
+    </div>
   </div>
 </header>
 
-<div class="dials" lgGlass [lgGlassBend]="false">
-  <div class="dial">
-    <span>Opaklık <strong>{{ opacity() }}%</strong></span>
-    <lg-slider [(value)]="opacity" [max]="100" aria-label="Opaklık" [valueText]="opacity() + '%'" />
-  </div>
-  <div class="dial">
-    <span>Camsılık <strong>{{ blur() }}px</strong></span>
-    <lg-slider [(value)]="blur" [max]="8" aria-label="Camsılık" [valueText]="blur() + 'px'" />
-  </div>
-  <lg-button icon aria-label="Ayarları sıfırla" (click)="reset()">
+<!-- A capsule like the theme switch. Sticky over scrolling content, so the bend stays off. -->
+<div class="dials-row">
+  <div class="dials" lgGlass [lgGlassBend]="false">
+    <div class="dial">
+      <span class="dial-name" id="opacity-label">{{ text.opacity }}</span>
+      <lg-slider [(value)]="opacity" [max]="100" aria-labelledby="opacity-label" [valueText]="opacity() + '%'" />
+      <span class="dial-value">{{ opacity() }}%</span>
+    </div>
+    <span class="dial-rule" aria-hidden="true"></span>
+    <div class="dial">
+      <span class="dial-name" id="blur-label">{{ text.blur }}</span>
+      <lg-slider [(value)]="blur" [max]="8" aria-labelledby="blur-label" [valueText]="blur() + 'px'" />
+      <span class="dial-value">{{ blur() }}px</span>
+    </div>
+    <button type="button" class="dial-reset" [attr.aria-label]="text.resetDials" (click)="resetDials()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
-  </lg-button>
+    </button>
+  </div>
 </div>
 
 <main class="stage">
-  <section>
-    <h2>Cam</h2>
-    <div class="tiles">
-      <div class="tile" lgGlass>
-        <strong>Bükülmeli</strong>
-        <span>Kenar yalnızca Chrome ve Edge'de kırılır.</span>
+  <!-- Content below, controls floating above it: Apple's two layers. -->
+  <section #hero class="hero" aria-labelledby="hero-title" [style.--dusk]="dusk()">
+    <div class="dusk" aria-hidden="true"></div>
+    <button
+      type="button"
+      class="orb"
+      [class.moon]="dark()"
+      [attr.data-dragging]="dragging() ? '' : null"
+      [style.left.%]="orb().x * 100"
+      [style.top.%]="orb().y * 100"
+      [attr.aria-label]="dark() ? text.moon : text.sun"
+      (pointerdown)="lift($event)"
+      (pointermove)="carry($event)"
+      (pointerup)="drop($event)"
+      (pointercancel)="drop($event)"
+      (lostpointercapture)="drop($event)"
+      (keydown)="nudge($event)"
+    ></button>
+    <div class="land" aria-hidden="true"></div>
+
+    <div class="hero-bar">
+      <button type="button" class="round" lgGlass lgPress [lgGlassBend]="refraction()" [lgPressFeel]="pressFeel()" [attr.aria-label]="text.info" (click)="notify(text.infoToast)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r="0.6" fill="currentColor" /></svg>
+      </button>
+      <div class="group" lgGlass [lgGlassBend]="refraction()" role="group">
+        <button type="button" [attr.aria-label]="text.share" (click)="shareLink()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>
+        </button>
+        <button type="button" [attr.aria-label]="text.favorite" [attr.aria-pressed]="liked()" (click)="like()">
+          <svg viewBox="0 0 24 24" [attr.fill]="liked() ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">{{ text.sample }}</p>
+      <h2 id="hero-title">{{ text.place }}</h2>
+      <p>{{ dark() ? text.bodyNight : text.bodyDay }}</p>
+    </div>
+
+    <nav class="hero-tabs" [attr.aria-label]="text.sections">
+      <div class="tabbar" lgGlass [lgGlassBend]="refraction()">
+        @for (item of tabs(); track item.id) {
+          <button type="button" class="tab" [attr.aria-current]="item.id === tab() ? 'page' : null" (click)="tab.set(item.id)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              @for (d of item.icon; track $index) {
+                <path [attr.d]="d" />
+              }
+            </svg>
+            <span>{{ item.label }}</span>
+          </button>
+        }
+      </div>
+      <button type="button" class="round search" lgGlass lgPress [lgGlassBend]="refraction()" [lgPressFeel]="pressFeel()" [attr.aria-label]="text.searchSettings" (click)="openSearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4-4" /></svg>
+      </button>
+    </nav>
+  </section>
+
+  <section class="block" aria-labelledby="glass-title">
+    <header class="head">
+      <h2 id="glass-title">{{ text.glass }}</h2>
+      <p>{{ text.glassLead }}</p>
+    </header>
+    <div class="art tiles">
+      <div class="tile" lgGlass [lgGlassBend]="refraction()">
+        <code>lgGlass</code>
+        <strong>{{ text.bentTitle }}</strong>
+        <span>{{ text.bentText }}</span>
       </div>
       <div class="tile" lgGlass [lgGlassBend]="false">
-        <strong>Düz cam</strong>
-        <span>Buz ve kenar ışığı kalır, bükülme kapalıdır.</span>
+        <code>[lgGlassBend]="false"</code>
+        <strong>{{ text.frostTitle }}</strong>
+        <span>{{ text.frostText }}</span>
       </div>
-      <button type="button" class="tile" lgGlass lgPress (click)="notify('Cam basıldı')">
-        <strong>Basılınca şişer</strong>
-        <span>Parmak basılı tutunca cama yaslanır.</span>
+      <button type="button" class="tile" lgGlass lgPress [lgGlassBend]="refraction()" [lgPressFeel]="pressFeel()">
+        <code>lgPress</code>
+        <strong>{{ text.pressTitle }}</strong>
+        <span>{{ text.pressText }}</span>
       </button>
     </div>
   </section>
 
-  <section>
-    <h2>Butonlar</h2>
-    <div class="row">
-      <lg-button (click)="notify('Kaydedildi')">Kaydet</lg-button>
-      <lg-button variant="filled" (click)="notify('Gönderildi')">Gönder</lg-button>
-      <lg-button tint="#bf5af2">Renkli</lg-button>
-      <lg-button destructive>Sil</lg-button>
-      <lg-button icon aria-label="Ayarlar" (click)="notify('Ayarlar')">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="2.3" /><path d="M10 3.1v1.9M10 15v1.9M3.1 10h1.9M15 10h1.9M5.1 5.1l1.35 1.35M13.55 13.55l1.35 1.35M5.1 14.9l1.35-1.35M13.55 6.45l1.35-1.35" /></svg>
+  <section class="block" aria-labelledby="buttons-title">
+    <header class="head">
+      <h2 id="buttons-title">{{ text.buttons }}</h2>
+      <p>{{ text.buttonsLead }}</p>
+    </header>
+    <div class="card lg-pane row">
+      <lg-button (click)="notify(text.savedToast)">{{ text.save }}</lg-button>
+      <lg-button variant="filled" (click)="notify(text.sent)">{{ text.send }}</lg-button>
+      <lg-button tint="var(--demo-purple)" (click)="notify(text.archived)">{{ text.archive }}</lg-button>
+      <lg-button destructive (click)="notify(text.deleted)">{{ text.delete }}</lg-button>
+      <lg-button icon [aria-label]="text.notifications" [pressed]="notifications()" (click)="toggleNotifications()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z" /><path d="M10 20a2.2 2.2 0 0 0 4 0" />
+          @if (!notifications()) {
+            <path d="M4 4l16 16" />
+          }
+        </svg>
       </lg-button>
-      <lg-button disabled>Kapalı</lg-button>
+      <lg-button disabled>{{ text.unavailable }}</lg-button>
     </div>
   </section>
 
-  <section class="split">
-    <div>
-      <h2>Arama</h2>
-      <lg-search-field [(value)]="query" placeholder="Kişi veya ayar ara" aria-label="Stüdyoda ara" clearLabel="Aramayı temizle" />
+  <section class="block" aria-labelledby="settings-title">
+    <header class="head">
+      <h2 id="settings-title">{{ text.settings }}</h2>
+      <p>{{ text.settingsLead }}</p>
+    </header>
+    <div #settingsCard class="card lg-pane list">
+      <div class="cell">
+        <lg-search-field class="grow" [(value)]="query" [placeholder]="text.searchSettings" [aria-label]="text.searchSettings" [clearLabel]="text.clearSearch" />
+      </div>
+      @if (shown().has('notifications')) {
+        <div class="cell">
+          <span class="grow" id="notifications-label">{{ text.notifications }}</span>
+          <lg-switch [(checked)]="notifications" aria-labelledby="notifications-label" />
+        </div>
+      }
+      @if (shown().has('volume')) {
+        <div class="cell">
+          <span id="volume-label">{{ text.volume }}</span>
+          <lg-slider class="grow" [(value)]="volume" aria-labelledby="volume-label" [valueText]="volume() + '%'" />
+          <span class="value">{{ volume() }}%</span>
+        </div>
+      }
+      @if (shown().has('refraction')) {
+        <div class="cell">
+          <span class="grow" id="refraction-label">{{ text.refraction }} <small>{{ text.refractionNote }}</small></span>
+          <lg-switch [(checked)]="refraction" aria-labelledby="refraction-label" />
+        </div>
+      }
+      @if (!shown().size) {
+        <p class="cell empty">{{ text.noMatch }}</p>
+      }
     </div>
-    <div>
-      <h2>Anahtar</h2>
-      <div class="switch-row">
-        <lg-switch [(checked)]="on" aria-label="Bildirimler" />
-        <span>{{ on() ? 'Bildirimler açık' : 'Bildirimler kapalı' }}</span>
+  </section>
+
+  <section class="block" aria-labelledby="choices-title">
+    <header class="head">
+      <h2 id="choices-title">{{ text.choices }}</h2>
+      <p>{{ text.choicesLead }}</p>
+    </header>
+    <div class="card lg-pane stack">
+      <div class="field">
+        <span id="sky-label">{{ text.sky }}</span>
+        <lg-segment [options]="skies()" [value]="sky()" (valueChange)="setSky($event)" aria-labelledby="sky-label" />
+      </div>
+      <div class="split">
+        <div class="field">
+          <span aria-hidden="true">{{ text.accent }}</span>
+          <lg-select [label]="text.accent" [options]="accents()" [(value)]="accent" />
+        </div>
+        <div class="field">
+          <span aria-hidden="true">{{ text.feel }}</span>
+          <lg-select [label]="text.feel" [options]="feels()" [(value)]="feel" />
+        </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>Bölmeli seçim</h2>
-    <lg-segment [options]="views" [(value)]="view" aria-label="Görünüm" />
-  </section>
-
-  <section>
-    <h2>Açılır listeler</h2>
-    <div class="split">
-      <lg-select label="Doku" [options]="finishes" [(value)]="finish" />
-      <lg-select label="Boyut" [options]="sizes" [(value)]="size" />
+  <section class="block" aria-labelledby="panes-title">
+    <header class="head">
+      <h2 id="panes-title">{{ text.panes }}</h2>
+      <p>{{ text.panesLead }}</p>
+    </header>
+    <div class="art panes">
+      @for (pane of panes(); track $index) {
+        <button type="button" class="pane lg-pane" (click)="notify(opened(pane.name))">
+          <strong>{{ pane.name }}</strong>
+          <span>{{ pane.meta }}</span>
+        </button>
+      }
     </div>
   </section>
 
-  <section>
-    <h2>Paneller</h2>
-    <p class="hint">Tekrarlayan yüzeyler cam gibi durur ama filtre kullanmaz.</p>
-    <div class="panes">
-      <button type="button" class="pane lg-pane" (click)="notify('Notlar')">Notlar</button>
-      <button type="button" class="pane lg-pane" (click)="notify('Dosyalar')">Dosyalar</button>
-      <button type="button" class="pane lg-pane" (click)="notify('Takvim')">Takvim</button>
-    </div>
-  </section>
-
-  <section>
-    <h2>İç içe cam</h2>
-    <div class="nest" lgGlass [lgGlassBend]="false">
-      <p>Dış cam buzludur. İçindeki buton ikinci bir filtre açmaz; opak dolgu alır.</p>
-      <lg-button (click)="notify('İç cam')">İç buton</lg-button>
+  <section class="block" aria-labelledby="nest-title">
+    <header class="head">
+      <h2 id="nest-title">{{ text.nested }}</h2>
+      <p>{{ text.nestedLead }}</p>
+    </header>
+    <div class="art">
+      <div class="nest" lgGlass [lgGlassBend]="false">
+        <p>{{ text.nestedBody }}</p>
+        <lg-button (click)="copyImport()">{{ text.copyImport }}</lg-button>
+      </div>
     </div>
   </section>
 </main>
+
+<footer class="foot">
+  <p>{{ text.footer }}</p>
+</footer>
 
 <div class="toast-region" aria-live="polite">
   @if (toast(); as message) {

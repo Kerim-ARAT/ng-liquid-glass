@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Directive, ElementRef, OnDestroy, PLATFORM_ID, booleanAttribute, inject, input } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, OnDestroy, PLATFORM_ID, booleanAttribute, effect, inject, input } from '@angular/core';
 import { refract, type Fitting } from '../core/refraction';
 
 /**
@@ -20,17 +20,27 @@ export class LgGlass implements AfterViewInit, OnDestroy {
   /**
    * Whether the edge bends the backdrop. Turn it off for large or heavily
    * blurred glass that sits over scrolling content, where the bend is hard to
-   * see and its filter costs frames; frost and rim stay.
+   * see and its filter costs frames; frost and rim stay. It can change at any
+   * time.
    */
   readonly bend = input(true, { alias: 'lgGlassBend', transform: booleanAttribute });
 
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private fitting?: Fitting;
+  private ready = false;
+
+  constructor() {
+    effect(() => {
+      const bend = this.bend();
+      if (this.ready) this.fit(bend);
+    });
+  }
 
   ngAfterViewInit(): void {
     if (!this.browser || this.element.parentElement?.closest('.lg-glass')) return;
-    this.fitting = refract(this.element, false, this.bend());
+    this.ready = true;
+    this.fit(this.bend());
   }
 
   /** Reads the glass's size and CSS variables again and redraws its rim and lens. */
@@ -39,7 +49,13 @@ export class LgGlass implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.ready = false;
     this.fitting?.stop();
     this.fitting = undefined;
+  }
+
+  private fit(bend: boolean): void {
+    this.fitting?.stop();
+    this.fitting = refract(this.element, false, bend);
   }
 }

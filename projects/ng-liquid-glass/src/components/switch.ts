@@ -183,9 +183,9 @@ export class LgSwitch implements AfterViewInit, OnDestroy {
       }
       if (!gesture.moved && Math.abs(dx) < 4) return;
       gesture.moved = true;
+      // The thumb stops at the ends of its track, however far the pointer goes.
       const value = gesture.from + dx / TRAVEL;
-      const overshoot = value < 0 ? value : value > 1 ? value - 1 : 0;
-      position.set(unit(value) + overshoot / 22);
+      position.set(unit(value));
       color.set(value > 0.5 ? 1 : 0);
     };
     const up = (event: PointerEvent) => {

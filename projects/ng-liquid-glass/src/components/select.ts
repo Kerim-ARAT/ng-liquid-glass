@@ -1,3 +1,4 @@
+import { _IdGenerator } from '@angular/cdk/a11y';
 import { CdkConnectedOverlay, CdkOverlayOrigin, type ConnectedPosition } from '@angular/cdk/overlay';
 import {
   ChangeDetectionStrategy,
@@ -6,6 +7,7 @@ import {
   ViewEncapsulation,
   booleanAttribute,
   computed,
+  inject,
   input,
   model,
   signal,
@@ -14,8 +16,6 @@ import {
 import { LgGlass } from '../directives/glass';
 import { LgPress } from '../directives/press';
 import type { LgOption } from './option';
-
-let next = 0;
 
 const POSITIONS: ConnectedPosition[] = [
   { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 6 },
@@ -121,7 +121,7 @@ export class LgSelect<T = string> {
   protected readonly active = signal(-1);
   protected readonly width = signal(0);
   protected readonly positions = POSITIONS;
-  protected readonly listId = `lg-select-${next++}`;
+  protected readonly listId = inject(_IdGenerator).getId('lg-select-');
   protected readonly labelId = `${this.listId}-label`;
   protected readonly valueId = `${this.listId}-value`;
 

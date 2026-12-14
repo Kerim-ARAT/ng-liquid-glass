@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86cdf3"/><stop offset="1" stop-color="#3f93cf"/></linearGradient>
+  </defs>
+  <g fill="#fff" opacity="0.88"><ellipse cx="300" cy="230" rx="120" ry="28"/><ellipse cx="370" cy="210" rx="70" ry="30"/><ellipse cx="860" cy="160" rx="150" ry="24"/><ellipse cx="930" cy="142" rx="80" ry="26"/><ellipse cx="1420" cy="250" rx="110" ry="22"/></g>
+  <path d="M0 560 L120 500 L230 540 L360 450 L480 520 L600 470 L720 530 L860 440 L1000 510 L1130 460 L1260 520 L1400 450 L1520 500 L1600 470 V1000 H0Z" fill="#a9c3e6"/>
+  <path d="M900 760 L1230 470 Q1270 440 1310 470 L1600 690 V760Z" fill="#7d9bd0"/>
+  <path d="M260 760 L640 380 Q700 330 760 380 L1180 760Z" fill="#5876b0"/>
+  <path d="M620 400 L640 380 Q700 330 760 380 L793 410 L760 425 L735 405 L705 432 L675 405 L650 424Z" fill="#ffffff"/>
+  <path d="M0 700 Q200 640 420 690 T860 700 T1300 680 T1600 700 V1000 H0Z" fill="#3d8a62"/>
+  <path d="M0 780 Q300 730 620 770 T1600 760 V1000 H0Z" fill="#2b6a4a"/>
+  <rect y="806" width="1600" height="84" fill="url(#lake)"/>
+  <path d="M0 880 Q400 850 800 880 T1600 870 V1000 H0Z" fill="#1f4f37"/>
+</svg>

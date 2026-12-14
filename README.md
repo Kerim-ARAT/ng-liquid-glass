@@ -10,7 +10,34 @@ surfaces in the style of iOS 26.
 - Plain CSS and CSS variables; light and dark themes.
 - `@angular/cdk` is used only for the select's overlay.
 
-![Studio page: every component, with sliders for opacity and blur](docs/studio.png)
+<p align="center">
+  <img src="docs/overview-light.png" width="49%" alt="Demo page in the light theme: a glass toolbar, tab bar and search button floating over a daytime mountain lake" />
+  <img src="docs/overview-dark.png" width="49%" alt="The same page in the dark theme, over the lake at night" />
+</p>
+
+## Demo
+
+The demo is a single page in the manner of Apple's Liquid Glass examples.
+Glass controls float over a photo, and you can drag the sun, or the moon at
+night, behind them. Lower the sun and the sky turns to sunset; in Chrome and
+Edge the glass edges bend its light.
+
+<p align="center">
+  <img src="docs/sunset.png" width="49%" alt="The sun setting behind the mountains, under a floating glass tab bar" />
+  <img src="docs/moonrise.png" width="49%" alt="The moon rising over the mountains in the dark theme" />
+</p>
+
+Glass tiles over hard-edged colour show the refracted edge, frost-only glass
+and the press spring:
+
+![Three glass tiles over orange, pink and blue circles: refracted edge, frost only, and press to swell](docs/glass.png)
+
+Every component, in both themes:
+
+<p align="center">
+  <img src="docs/components-light.png" width="49%" alt="Buttons, a settings list with a search field, switches and a slider, a segmented control and two selects, in the light theme" />
+  <img src="docs/components-dark.png" width="49%" alt="The same components in the dark theme" />
+</p>
 
 ## Derived from glisse
 
@@ -54,10 +81,10 @@ The dark theme uses charcoal glass and turns the bright rim off.
 Every piece is standalone; import what you use.
 
 ```ts
-import { LgButton, LgGlass, LgSearchField, LgSegment, LgSelect, LgSwitch, type LgOption } from 'ng-liquid-glass';
+import { LgButton, LgGlass, LgPress, LgSearchField, LgSegment, LgSelect, LgSlider, LgSwitch, type LgOption } from 'ng-liquid-glass';
 
 @Component({
-  imports: [LgButton, LgGlass, LgSearchField, LgSegment, LgSelect, LgSwitch],
+  imports: [LgButton, LgGlass, LgPress, LgSearchField, LgSegment, LgSelect, LgSlider, LgSwitch],
   // ...
 })
 ```
@@ -71,12 +98,21 @@ import { LgButton, LgGlass, LgSearchField, LgSegment, LgSelect, LgSwitch, type L
 <div lgGlass [lgGlassBend]="false" class="sticky-bar">…</div>
 ```
 
+`lgGlassBend` can change at any time; the glass refits itself.
+
 ### `[lgPress]`: springy press
 
 Swells under the pointer, leans toward a drag and lights up where it's held.
 
 ```html
 <a lgGlass lgPress href="/inbox">Inbox</a>
+```
+
+The springs are soft by default (`SOFT_PRESS`). Pass `GLISSE_PRESS` for
+glisse's quicker original, or your own `PressFeels`. It can change at any time:
+
+```html
+<button lgGlass lgPress [lgPressFeel]="quick">…</button>
 ```
 
 ### `lg-button`
@@ -118,7 +154,7 @@ Inputs: `value` (two-way), `min`, `max`, `step`, `disabled`, `aria-label` or
 ### `lg-search-field`
 
 ```html
-<lg-search-field [(value)]="query" placeholder="Search people" aria-label="Search people" />
+<lg-search-field [(value)]="query" placeholder="Search settings" aria-label="Search settings" />
 ```
 
 Inputs: `value` (two-way), `placeholder`, `disabled`, `name`, `aria-label`,
@@ -180,6 +216,8 @@ Set them on `:root`, a `[data-theme]` element or any single component.
 | `--lg-blur` | Glass blur, default `3px`. Keep it at `8px` or less |
 | `--lg-rim-shine` | Strength of the lit rim; `0` turns it off |
 | `--lg-edge`, `--lg-drop` | Hairline edge and drop shadow |
+| `--lg-float` | Soft shadow that lifts glass off the page |
+| `--lg-sheen` | Top highlight line on dark glass |
 | `--lg-nested` | Fill of glass inside glass |
 | `--lg-hover` | Button hover tint |
 | `--lg-fill` | Filled button colour |
@@ -234,9 +272,12 @@ npm start                        # demo at http://localhost:4200
 npm run build                    # library into dist/ng-liquid-glass
 ```
 
-`/` is a directory of people. `/studio` shows every component on one page.
-Two sliders there drive the whole page: opacity sets the glass, menu and pane
-fill, and glassiness sets `--lg-blur` from 0 to 8px. Filled buttons stay solid.
+The demo is in English by default; switch to Turkish with the EN / TR control
+or `?lang=tr`. Other address options: `?theme=dark` or `?theme=light`, and
+`?sky=rising`, `?sky=overhead` or `?sky=setting` to place the sun or moon. The
+share button copies a link with the current language, theme and sky. Two
+sliders drive the whole page: opacity sets the glass, menu and pane fill, and
+blur sets `--lg-blur` from 0 to 8px.
 
 ## License
 

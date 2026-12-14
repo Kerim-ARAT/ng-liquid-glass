@@ -14,6 +14,8 @@
   --lg-nested: rgb(255 255 255 / 0.8);
   --lg-edge: rgb(0 0 0 / 0.08);
   --lg-drop: rgb(0 0 0 / 0.06);
+  --lg-float: rgb(25 25 35 / 0.1);
+  --lg-sheen: transparent;
   --lg-selection: rgb(0 0 0 / 0.1);
   --lg-surface: rgb(250 250 252 / 0.86);
   --lg-surface-edge: rgb(0 0 0 / 0.08);
@@ -48,6 +50,8 @@
   --lg-nested: rgb(58 58 60 / 0.92);
   --lg-edge: rgb(255 255 255 / 0.08);
   --lg-drop: transparent;
+  --lg-float: rgb(0 0 0 / 0.45);
+  --lg-sheen: rgb(255 255 255 / 0.14);
   --lg-selection: rgb(255 255 255 / 0.145);
   --lg-surface: rgb(28 28 30 / 0.86);
   --lg-surface-edge: rgb(255 255 255 / 0.13);
@@ -82,6 +86,8 @@
     --lg-nested: rgb(58 58 60 / 0.92);
     --lg-edge: rgb(255 255 255 / 0.08);
     --lg-drop: transparent;
+    --lg-float: rgb(0 0 0 / 0.45);
+    --lg-sheen: rgb(255 255 255 / 0.14);
     --lg-selection: rgb(255 255 255 / 0.145);
     --lg-surface: rgb(28 28 30 / 0.86);
     --lg-surface-edge: rgb(255 255 255 / 0.13);
@@ -117,14 +123,16 @@
   -webkit-backdrop-filter: blur(var(--lg-blur, 3px)) var(--lg-filter, saturate(1.5));
   backdrop-filter: blur(var(--lg-blur, 3px)) var(--lg-filter, saturate(1.5));
   box-shadow:
+    inset 0 0.5px 0 var(--lg-sheen),
     inset 0 0 0 0.5px var(--lg-edge),
-    0 1px 3px var(--lg-drop);
+    0 1px 3px var(--lg-drop),
+    0 8px 24px var(--lg-float);
 }
 
 /* Glass that paints its rim draws its edge line there, under the light,
    which an inset shadow would cover. */
 .lg-glass[data-rim] {
-  box-shadow: 0 1px 3px var(--lg-drop);
+  box-shadow: 0 1px 3px var(--lg-drop), 0 8px 24px var(--lg-float);
 }
 
 /* On a dark page the rim's light reads as a white halo. */
@@ -132,8 +140,10 @@
   --lg-rim-shine: 0;
   background-image: none;
   box-shadow:
+    inset 0 0.5px 0 var(--lg-sheen),
     inset 0 0 0 0.5px var(--lg-edge),
-    0 1px 3px var(--lg-drop);
+    0 1px 3px var(--lg-drop),
+    0 8px 24px var(--lg-float);
 }
 
 .lg-glass::after {
@@ -164,7 +174,7 @@
   backdrop-filter: none;
   background-color: var(--lg-nested);
   background-image: none;
-  box-shadow: inset 0 0 0 0.5px var(--lg-edge);
+  box-shadow: inset 0 0 0 0.5px var(--lg-edge), 0 1px 2px var(--lg-drop);
 }
 
 /* Pane: glass's look without a backdrop filter, for surfaces that come in
